@@ -19,6 +19,8 @@
 
   --bs-glass: rgba(255, 255, 255, 0.035);
   --bs-glass-border: rgba(255, 255, 255, 0.13);
+
+  --bs-error: #FF8A80;
 }
 
 * {
@@ -996,6 +998,54 @@ button {
 
 .register-submit:active {
   transform: scale(0.98);
+}
+
+/* =========================================
+   REGISTRATION ERRORS AND CONFIRMATION
+========================================= */
+
+.register-field input[aria-invalid="true"] {
+  border-color: var(--bs-error);
+}
+
+.register-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.register-error {
+  margin: 0;
+
+  color: var(--bs-error);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.register-sent {
+  padding: 32px;
+
+  border: 1px solid var(--bs-glass-border);
+  border-radius: 6px;
+
+  background: var(--bs-glass);
+}
+
+.register-sent h2 {
+  margin: 0 0 12px;
+
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.register-sent p {
+  margin: 0;
+
+  color: var(--bs-muted);
+  line-height: 1.7;
+}
+
+.register-sent strong {
+  color: var(--bs-white);
 }
 
 /* =========================================

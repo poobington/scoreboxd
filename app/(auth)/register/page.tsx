@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RegisterForm } from "./register-form";
 
 export default function RegisterPage() {
   return (
@@ -26,60 +27,7 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          <form className="register-form">
-            <div className="register-field">
-              <label htmlFor="username">Username</label>
-              <input
-                id="username"
-                name="username"
-                autoComplete="username"
-                type="text"
-                placeholder="Choose a username"
-                maxLength={30}
-              />
-            </div>
-
-            <div className="register-field">
-              <label htmlFor="email">Email address</label>
-              <input
-                id="email"
-                name="email"
-                autoComplete="email"
-                type="email"
-                placeholder="you@example.com"
-              />
-            </div>
-
-            <div className="register-field">
-              <label htmlFor="password">Password</label>
-              <input
-                id="password"
-                name="password"
-                autoComplete="new-password"
-                type="password"
-                placeholder="Create a password"
-              />
-            </div>
-
-            <div className="register-field">
-              <label htmlFor="confirm-password">Confirm password</label>
-              <input
-                id="confirm-password"
-                name="confirmPassword"
-                autoComplete="new-password"
-                type="password"
-                placeholder="Enter your password again"
-              />
-            </div>
-
-            <button type="button" className="register-submit">
-              Create account
-            </button>
-
-            <p className="register-login">
-              Already have an account? <Link href="/">Sign in</Link>
-            </p>
-          </form>
+          <RegisterForm />
         </section>
       </div>
     </main>
