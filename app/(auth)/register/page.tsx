@@ -32,6 +32,7 @@ export default function RegisterPage() {
               <input
                 id="username"
                 name="username"
+                autoComplete="username"
                 type="text"
                 placeholder="Choose a username"
                 maxLength={30}
@@ -43,6 +44,7 @@ export default function RegisterPage() {
               <input
                 id="email"
                 name="email"
+                autoComplete="email"
                 type="email"
                 placeholder="you@example.com"
               />
@@ -53,6 +55,7 @@ export default function RegisterPage() {
               <input
                 id="password"
                 name="password"
+                autoComplete="new-password"
                 type="password"
                 placeholder="Create a password"
               />
@@ -63,6 +66,7 @@ export default function RegisterPage() {
               <input
                 id="confirm-password"
                 name="confirmPassword"
+                autoComplete="new-password"
                 type="password"
                 placeholder="Enter your password again"
               />
