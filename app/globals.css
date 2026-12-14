@@ -1,0 +1,787 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   BOXSCORE — GLOBAL STYLES
+========================================= */
+
+:root {
+  --bs-green: #42B883;
+  --bs-green-hover: #55CB94;
+
+  --bs-bg: #151817;
+  --bs-panel: #202522;
+
+  --bs-border: #343D37;
+  --bs-white: #F4F5F2;
+  --bs-muted: #A0A8A2;
+  --bs-dim: #87918A;
+
+  --bs-glass: rgba(255, 255, 255, 0.035);
+  --bs-glass-border: rgba(255, 255, 255, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bs-bg);
+  color: var(--bs-white);
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(66, 184, 131, 0.3);
+  color: var(--bs-white);
+}
+
+/* =========================================
+   PAGE LAYOUT & BACKGROUND
+========================================= */
+
+.boxscore-page {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: grid;
+  grid-template-rows: 76px minmax(0, 1fr) auto 66px;
+
+  padding: 0 clamp(24px, 5.5vw, 88px);
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse 65% 65% at 76% 38%,
+      rgba(66, 184, 131, 0.085),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 50% 50% at 8% 100%,
+      rgba(66, 184, 131, 0.035),
+      transparent 70%
+    ),
+    var(--bs-bg);
+
+  color: var(--bs-white);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.bs-header {
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.bs-logo {
+  color: var(--bs-white);
+
+  font-size: 25px;
+  font-weight: 950;
+  letter-spacing: -1.3px;
+}
+
+.bs-logo span {
+  color: var(--bs-green);
+}
+
+.bs-header-right {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--bs-green);
+
+  box-shadow: 0 0 10px rgba(66, 184, 131, 0.45);
+}
+
+.header-status,
+.header-index {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.3px;
+}
+
+.header-status {
+  color: var(--bs-muted);
+}
+
+.header-index {
+  color: var(--bs-dim);
+}
+
+.header-divider {
+  width: 1px;
+  height: 19px;
+  margin: 0 5px;
+
+  background: var(--bs-border);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.bs-hero {
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: clamp(16px, 4vh, 48px) 0;
+
+  overflow: hidden;
+}
+
+.hero-main {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+}
+
+.hero-copy h1 {
+  display: flex;
+  flex-direction: column;
+
+  width: max-content;
+  max-width: 100%;
+
+  margin: 0;
+
+  font-size: clamp(3.3rem, 7.3vw, 7.2rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.hero-copy h1 span {
+  color: var(--bs-green);
+}
+
+.hero-copy p {
+  max-width: 600px;
+  width: max-content;
+
+  margin: 28px 0 0;
+
+  color: var(--bs-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SPORTS DETAIL
+========================================= */
+
+.hero-art {
+  position: absolute;
+
+  top: 50%;
+  right: 2%;
+
+  width: clamp(220px, 25vw, 360px);
+  aspect-ratio: 1;
+
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.court-line {
+  position: absolute;
+
+  border: 1px solid rgba(66, 184, 131, 0.17);
+  border-radius: 50%;
+}
+
+.court-outer {
+  inset: 0;
+}
+
+.court-inner {
+  inset: 22%;
+}
+
+.court-center {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 9px;
+  height: 9px;
+
+  border: 1px solid var(--bs-green);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  box-shadow: 0 0 14px rgba(66, 184, 131, 0.3);
+}
+
+.art-caption {
+  position: absolute;
+  right: 0;
+  bottom: 10%;
+
+  color: var(--bs-dim);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   LOGIN SECTION
+========================================= */
+
+.bs-access {
+  display: grid;
+
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.7fr);
+
+  align-items: center;
+  gap: clamp(35px, 4vw, 65px);
+
+  min-width: 0;
+
+  padding: clamp(25px, 3vh, 38px) 0;
+
+  border-top: 1px solid var(--bs-border);
+}
+
+.access-intro h2 {
+  margin: 0;
+
+  font-size: clamp(25px, 2.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1.1px;
+  line-height: 1.2;
+}
+
+.access-intro p {
+  max-width: 300px;
+
+  margin: 12px 0 0;
+
+  color: var(--bs-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.access-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   LOGIN FORM
+========================================= */
+
+.bs-login-form {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    150px;
+
+  align-items: end;
+  gap: 16px;
+}
+
+.bs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.bs-field label {
+  color: #E0E5E1;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =========================================
+   GLASS INPUT FIELDS
+========================================= */
+
+.bs-field input {
+  width: 100%;
+  height: 60px;
+
+  padding: 0 16px;
+
+  border: 1px solid var(--bs-glass-border);
+  border-radius: 6px;
+
+  background: var(--bs-glass);
+  color: var(--bs-white);
+
+  font-family: inherit;
+  font-size: 15px;
+
+  outline: none;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.bs-field input::placeholder {
+  color: #A0AAA2;
+  opacity: 1;
+}
+
+.bs-field input:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.bs-field input:focus-visible {
+  background: rgba(66, 184, 131, 0.055);
+  border-color: var(--bs-green);
+
+  outline: 2px solid rgba(66, 184, 131, 0.16);
+  outline-offset: 2px;
+
+  box-shadow:
+    0 0 18px rgba(66, 184, 131, 0.07);
+}
+
+/* =========================================
+   PASSWORD
+========================================= */
+
+.bs-password-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bs-forgot {
+  min-height: 30px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: var(--bs-green);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: color 180ms ease;
+}
+
+.bs-forgot:hover {
+  color: var(--bs-green-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================
+   SIGN IN BUTTON
+========================================= */
+
+.bs-submit {
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 0 18px;
+
+  border: 1px solid var(--bs-green);
+  border-radius: 6px;
+
+  background: var(--bs-green);
+  color: var(--bs-bg);
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.bs-submit:hover {
+  background: var(--bs-green-hover);
+  border-color: var(--bs-green-hover);
+}
+
+.bs-submit:active {
+  transform: scale(0.98);
+}
+
+.bs-arrow {
+  font-size: 21px;
+
+  transition: transform 180ms ease;
+}
+
+.bs-submit:hover .bs-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   REGISTRATION
+========================================= */
+
+.bs-register {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: 20px;
+
+  color: var(--bs-muted);
+  font-size: 14px;
+}
+
+.bs-register a {
+  color: var(--bs-green);
+  font-weight: 750;
+}
+
+.bs-register a span {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+
+.bs-register a:hover {
+  color: var(--bs-green-hover);
+}
+
+.bs-register a:hover span {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.bs-footer {
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-top: 1px solid var(--bs-border);
+}
+
+.footer-pillars {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-pillars span {
+  color: var(--bs-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.footer-pillars .footer-separator {
+  color: var(--bs-green);
+  font-weight: 500;
+}
+
+/* =========================================
+   SHORT DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 1001px) and (max-height: 760px) {
+  .boxscore-page {
+    grid-template-rows: 58px minmax(0, 1fr) auto 48px;
+  }
+
+  .bs-hero {
+    padding: 12px 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(3rem, 6.5vw, 5.5rem);
+  }
+
+  .hero-copy p {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+  .hero-art {
+    width: clamp(190px, 22vw, 290px);
+  }
+
+  .bs-access {
+    padding: 18px 0;
+  }
+
+  .bs-field input,
+  .bs-submit {
+    height: 52px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .boxscore-page {
+    height: auto;
+    min-height: 100svh;
+
+    grid-template-rows: auto auto auto auto;
+
+    overflow: visible;
+  }
+
+  .bs-access {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .access-intro p {
+    max-width: 450px;
+  }
+
+  .bs-login-form {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      150px;
+  }
+
+  .bs-hero {
+    min-height: 420px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .boxscore-page {
+    padding: 0 22px;
+  }
+
+  .bs-header {
+    min-height: 70px;
+  }
+
+  .bs-logo {
+    font-size: 22px;
+  }
+
+  .bs-header-right {
+    gap: 8px;
+  }
+
+  .header-status,
+  .header-index {
+    font-size: 10px;
+    letter-spacing: 0.7px;
+  }
+
+  .header-divider {
+    margin: 0 2px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .bs-hero {
+    min-height: auto;
+    padding: 95px 0 75px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.5rem, 9.5vw, 4rem);
+    line-height: 1;
+  }
+
+  .hero-copy p {
+    max-width: 360px;
+    margin-top: 25px;
+    font-size: 15px;
+  }
+
+  .hero-art {
+    top: 40%;
+    right: -25%;
+
+    width: 240px;
+    opacity: 0.4;
+  }
+
+  .art-caption {
+    display: none;
+  }
+
+  .bs-access {
+    padding: 30px 0;
+    gap: 26px;
+  }
+
+  .access-intro h2 {
+    font-size: 29px;
+  }
+
+  .access-intro p {
+    font-size: 15px;
+  }
+
+  .bs-login-form {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .bs-field input,
+  .bs-submit {
+    height: 58px;
+    font-size: 16px;
+  }
+
+  .bs-field label {
+    font-size: 15px;
+  }
+
+  .bs-forgot {
+    font-size: 14px;
+  }
+
+  .bs-register {
+    font-size: 14px;
+  }
+
+  .bs-footer {
+    min-height: 70px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .boxscore-page {
+    padding: 0 17px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.15rem, 9.3vw, 2.8rem);
+  }
+
+  .header-index,
+  .header-divider {
+    display: none;
+  }
+
+  .bs-header-right {
+    gap: 7px;
+  }
+
+  .footer-pillars {
+    gap: 12px;
+  }
+
+  .footer-pillars span {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.boxscore-page button:focus-visible,
+.boxscore-page a:focus-visible {
+  outline: 2px solid var(--bs-green);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boxscore-page *,
+  .boxscore-page *::before,
+  .boxscore-page *::after {
+    transition: none !important;
+  }
+}
