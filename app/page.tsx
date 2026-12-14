@@ -1,11 +1,13 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="boxscore-page">
       {/* HEADER */}
       <header className="bs-header">
-        <a href="/" className="bs-logo">
+        <Link href="/" className="bs-logo">
           BOX<span>SCORE</span>
-        </a>
+        </Link>
 
         <div className="bs-header-right">
           <span className="status-dot" />
@@ -22,7 +24,7 @@ export default function Home() {
             <h1>
               THE GAME ENDS.
               <span>THE CONVERSATION</span>
-              DOESN'T.
+              DOESN&apos;T.
             </h1>
 
             <p>
@@ -94,9 +96,9 @@ export default function Home() {
           <div className="bs-register">
             <span>New to Boxscore?</span>
 
-            <a href="/register">
+            <Link href="/register">
               Create an account <span>→</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
