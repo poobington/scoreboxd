@@ -1,8 +1,8 @@
-# Scoreboxd - Agent Development Guidelines
+# Boxscore - Agent Development Guidelines
 
 ## 1. Purpose
 
-These guidelines define how development should be approached on Scoreboxd.
+These guidelines define how development should be approached on Boxscore.
 
 The goal is to build reliable, maintainable software while ensuring the developer understands the code and decisions being made.
 
@@ -138,13 +138,13 @@ Prioritize understanding, reliability, and maintainability over speed.
 
 Use planning, prototyping, testing, and code review as part of the normal development process.
 
-Build Scoreboxd incrementally. Avoid premature optimization, unnecessary architecture, and features that have not been properly planned.
+Build Boxscore incrementally. Avoid premature optimization, unnecessary architecture, and features that have not been properly planned.
 
-## Scoreboxd Development Guidelines
+## Boxscore Development Guidelines
 
 ### Project priorities
 
-- Build Scoreboxd as a sports community and competition platform.
+- Build Boxscore as a sports community and competition platform.
 - Follow the decisions and requirements documented in `PROJECT.md`.
 - Do not introduce new product features or change agreed behavior without discussing it first.
 
