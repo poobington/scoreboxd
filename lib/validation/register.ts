@@ -1,0 +1,28 @@
+import { z } from "zod";
+
+// Same rules as the profiles table in supabase/migrations; keep them in sync.
+const USERNAME_FORMAT = /^[A-Za-z0-9._]+( [A-Za-z0-9._]+)*$/;
+
+export const registerSchema = z
+  .object({
+    username: z
+      .string()
+      .trim()
+      .min(3, "Username must be at least 3 characters.")
+      .max(30, "Username must be 30 characters or fewer.")
+      .regex(
+        USERNAME_FORMAT,
+        "Use only letters, numbers, periods, underscores, and single spaces.",
+      ),
+    email: z.string().trim().pipe(z.email("Enter a valid email address.")),
+    // Supabase rejects passwords over 72 characters.
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters.")
+      .max(72, "Password must be 72 characters or fewer."),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ["confirmPassword"],
+    error: "Passwords don't match.",
+  });
