@@ -216,12 +216,11 @@ The profile activity section and community feed should use the same underlying a
 
 Registration uses a step-by-step onboarding process.
 
-1. Enter email and password.
-2. Choose a unique username.
-3. Select a built-in avatar.
-4. Optionally select favorite sports and teams.
-5. Verify email address.
-6. Access Boxscore.
+1. Enter a unique username, email, and password.
+2. Select a built-in avatar.
+3. Optionally select favorite sports and teams.
+4. Verify email address.
+5. Access Boxscore.
 
 Additional requirements:
 
