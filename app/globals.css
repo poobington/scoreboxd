@@ -1105,13 +1105,13 @@ button {
   margin: 0;
 }
 
-.avatar-picker {
+.register-fieldset {
   margin: 0;
   padding: 0;
   border: none;
 }
 
-.avatar-picker legend {
+.register-fieldset legend {
   margin-bottom: 14px;
 
   color: #E0E5E1;
@@ -1142,8 +1142,9 @@ button {
     background 180ms ease;
 }
 
-/* The radio stays in the page for keyboards and screen readers, but invisible. */
-.avatar-option input {
+/* The input stays in the page for keyboards and screen readers, but invisible. */
+.avatar-option input,
+.chip input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
@@ -1161,6 +1162,67 @@ button {
 .avatar-option:has(input:focus-visible) {
   outline: 2px solid var(--bs-green);
   outline-offset: 2px;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 14px;
+
+  border: 1px solid var(--bs-glass-border);
+  border-radius: 999px;
+
+  background: var(--bs-glass);
+  color: #E0E5E1;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.chip:has(input:checked) {
+  border-color: var(--bs-green);
+  background: rgba(66, 184, 131, 0.14);
+  color: var(--bs-white);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--bs-green);
+  outline-offset: 2px;
+}
+
+.league-group {
+  border-top: 1px solid var(--bs-glass-border);
+}
+
+.league-group summary {
+  padding: 14px 0;
+
+  color: #E0E5E1;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+/* Shows that a closed league has picks inside it. */
+.league-group:has(input:checked) summary::after {
+  content: " · selected";
+  color: var(--bs-green);
+  font-weight: 600;
+}
+
+.league-group .chip-grid {
+  padding-bottom: 16px;
 }
 
 .register-actions {

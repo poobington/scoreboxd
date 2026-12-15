@@ -181,8 +181,15 @@ Profiles initially include:
 - Biography (maximum 250 characters).
 - Favorite sports (optional).
 - Favorite teams (optional).
+- Favorite players (planned; added once a sports data source is connected, so player lists stay current).
 - Join date.
 - Duel statistics.
+
+Initial favorites options:
+
+- Sports: a broad list (basketball, football, baseball, hockey, soccer, tennis, golf, boxing, MMA, motorsport, cricket, rugby).
+- Teams: all NBA, NFL, MLB, and NHL teams. More leagues can be added later.
+- Sports and teams are picked independently, with no limit on how many.
 
 ### 3.5 Profile Activity
 

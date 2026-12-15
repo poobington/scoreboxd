@@ -10,6 +10,10 @@ export const passwordSchema = z
   .min(8, "Password must be at least 8 characters.")
   .max(72, "Password must be 72 characters or fewer.");
 
+function unique(ids: string[]) {
+  return [...new Set(ids)];
+}
+
 export const registerSchema = z
   .object({
     username: z
@@ -25,6 +29,10 @@ export const registerSchema = z
     password: passwordSchema,
     confirmPassword: z.string(),
     avatar: z.enum(AVATAR_IDS, "Choose an avatar."),
+    // Optional. Duplicates are dropped; the action checks each id exists.
+    // The caps only stop absurdly large requests (there are 124 teams).
+    favoriteSports: z.array(z.string()).max(100).transform(unique),
+    favoriteTeams: z.array(z.string()).max(500).transform(unique),
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],

@@ -4,12 +4,19 @@ import Link from "next/link";
 import { useActionState, useState, type MouseEvent } from "react";
 import { Avatar } from "@/components/avatar";
 import { AVATAR_IDS, AVATARS } from "@/lib/avatars";
+import type { Sport, Team } from "@/lib/favorites";
 import { register, type RegisterState } from "./actions";
 
 const STEP_ONE_FIELDS = ["username", "email", "password", "confirmPassword"];
 
-export function RegisterForm() {
-  const [step, setStep] = useState<1 | 2>(1);
+export function RegisterForm({
+  sports,
+  teams,
+}: {
+  sports: Sport[];
+  teams: Team[];
+}) {
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [state, formAction, pending] = useActionState<RegisterState, FormData>(
     async (previous, formData) => {
       const next = await register(previous, formData);
@@ -35,6 +42,16 @@ export function RegisterForm() {
       setStep(2);
     }
   }
+
+  function handleAvatarContinue(event: MouseEvent<HTMLButtonElement>) {
+    const firstAvatar = event.currentTarget.form!.querySelector<HTMLInputElement>(
+      'input[name="avatar"]',
+    )!;
+    // A required radio group is valid once any option is picked.
+    if (firstAvatar.reportValidity()) setStep(3);
+  }
+
+  const leagues = [...new Set(teams.map((team) => team.league))];
 
   if (state.sentTo) {
     return (
@@ -63,9 +80,9 @@ export function RegisterForm() {
 
   return (
     <form action={formAction} className="register-form">
-      <p className="eyebrow register-step">STEP {step} OF 2</p>
+      <p className="eyebrow register-step">STEP {step} OF 3</p>
 
-      {/* Hidden, not removed, on step 2 so these values are still submitted. */}
+      {/* Steps are hidden, not removed, so every step's values are submitted. */}
       <div className="register-form" hidden={step !== 1}>
         <div className="register-field">
           <label htmlFor="username">Username</label>
@@ -138,8 +155,8 @@ export function RegisterForm() {
         </button>
       </div>
 
-      {step === 2 && (
-        <fieldset className="avatar-picker">
+      <div className="register-form" hidden={step !== 2}>
+        <fieldset className="register-fieldset">
           <legend>Choose your avatar</legend>
           <div className="avatar-grid">
             {AVATAR_IDS.map((id) => (
@@ -158,15 +175,7 @@ export function RegisterForm() {
           </div>
           {fieldError("avatar")}
         </fieldset>
-      )}
 
-      {state.formError && (
-        <p className="register-error" role="alert">
-          {state.formError}
-        </p>
-      )}
-
-      {step === 2 && (
         <div className="register-actions">
           <button
             type="button"
@@ -175,10 +184,78 @@ export function RegisterForm() {
           >
             Back
           </button>
+          <button
+            type="button"
+            className="register-submit"
+            onClick={handleAvatarContinue}
+          >
+            Continue
+          </button>
+        </div>
+      </div>
+
+      <div className="register-form" hidden={step !== 3}>
+        <fieldset className="register-fieldset">
+          <legend>Favorite sports (optional)</legend>
+          <div className="chip-grid">
+            {sports.map((sport) => (
+              <label key={sport.id} className="chip">
+                <input
+                  type="checkbox"
+                  name="favoriteSports"
+                  value={sport.id}
+                  defaultChecked={state.values?.favoriteSports.includes(sport.id)}
+                />
+                {sport.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="register-fieldset">
+          <legend>Favorite teams (optional)</legend>
+          {leagues.map((league) => (
+            <details key={league} className="league-group">
+              <summary>{league}</summary>
+              <div className="chip-grid">
+                {teams
+                  .filter((team) => team.league === league)
+                  .map((team) => (
+                    <label key={team.id} className="chip">
+                      <input
+                        type="checkbox"
+                        name="favoriteTeams"
+                        value={team.id}
+                        defaultChecked={state.values?.favoriteTeams.includes(
+                          team.id,
+                        )}
+                      />
+                      {team.name}
+                    </label>
+                  ))}
+              </div>
+            </details>
+          ))}
+        </fieldset>
+
+        <div className="register-actions">
+          <button
+            type="button"
+            className="register-back"
+            onClick={() => setStep(2)}
+          >
+            Back
+          </button>
           <button type="submit" className="register-submit" disabled={pending}>
             {pending ? "Creating account…" : "Create account"}
           </button>
         </div>
+      </div>
+
+      {state.formError && (
+        <p className="register-error" role="alert">
+          {state.formError}
+        </p>
       )}
 
       <p className="register-login">

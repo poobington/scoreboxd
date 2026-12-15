@@ -10,9 +10,16 @@ vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => supabase,
 }));
 
-function form(fields: Record<string, string>) {
+const getSportsAndTeams = vi.fn();
+vi.mock("@/lib/favorites", () => ({
+  getSportsAndTeams: () => getSportsAndTeams(),
+}));
+
+function form(fields: Record<string, string | string[]>) {
   const data = new FormData();
-  for (const [name, value] of Object.entries(fields)) data.set(name, value);
+  for (const [name, value] of Object.entries(fields)) {
+    for (const item of [value].flat()) data.append(name, item);
+  }
   return data;
 }
 
@@ -29,6 +36,10 @@ beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   supabase.rpc.mockResolvedValue({ data: true, error: null });
   supabase.auth.signUp.mockResolvedValue({ data: {}, error: null });
+  getSportsAndTeams.mockResolvedValue({
+    sports: [{ id: "basketball", name: "Basketball" }],
+    teams: [{ id: "nba-boston-celtics", league: "NBA", name: "Boston Celtics" }],
+  });
 });
 
 describe("register", () => {
@@ -41,7 +52,14 @@ describe("register", () => {
     expect(supabase.auth.signUp).toHaveBeenCalledWith({
       email: "nick@example.com",
       password: "password123",
-      options: { data: { username: "Nick W", avatar: "trophy" } },
+      options: {
+        data: {
+          username: "Nick W",
+          avatar: "trophy",
+          favorite_sports: [],
+          favorite_teams: [],
+        },
+      },
     });
     expect(state).toEqual({ sentTo: "nick@example.com" });
   });
@@ -53,6 +71,41 @@ describe("register", () => {
       "Password must be at least 8 characters.",
     ]);
     expect(supabase.rpc).not.toHaveBeenCalled();
+    expect(supabase.auth.signUp).not.toHaveBeenCalled();
+  });
+
+  it("saves favorite sports and teams without duplicates", async () => {
+    await register(
+      {},
+      form({
+        ...valid,
+        favoriteSports: ["basketball", "basketball"],
+        favoriteTeams: ["nba-boston-celtics"],
+      }),
+    );
+
+    expect(supabase.auth.signUp.mock.calls[0][0].options.data).toMatchObject({
+      favorite_sports: ["basketball"],
+      favorite_teams: ["nba-boston-celtics"],
+    });
+  });
+
+  it.each<Record<string, string[]>>([
+    { favoriteSports: ["quidditch"] },
+    { favoriteTeams: ["nba-made-up-team"] },
+  ])("rejects favorites that don't exist: %j", async (favorites) => {
+    const state = await register({}, form({ ...valid, ...favorites }));
+
+    expect(state.formError).toMatch(/aren't available/);
+    expect(supabase.auth.signUp).not.toHaveBeenCalled();
+  });
+
+  it("shows a general error if sports and teams can't be loaded", async () => {
+    getSportsAndTeams.mockRejectedValue(new Error("down"));
+
+    const state = await register({}, form(valid));
+
+    expect(state.formError).toBe("Something went wrong. Please try again.");
     expect(supabase.auth.signUp).not.toHaveBeenCalled();
   });
 
@@ -71,6 +124,8 @@ describe("register", () => {
       username: " Nick W ",
       email: "nick@example.com",
       avatar: "trophy",
+      favoriteSports: [],
+      favoriteTeams: [],
     });
     expect(JSON.stringify(state)).not.toContain("short");
   });

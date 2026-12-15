@@ -7,6 +7,8 @@ const valid = {
   password: "password123",
   confirmPassword: "password123",
   avatar: "trophy",
+  favoriteSports: [] as string[],
+  favoriteTeams: [] as string[],
 };
 
 // Returns the first error message for a field, or undefined if it passed.

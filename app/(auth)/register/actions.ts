@@ -1,16 +1,30 @@
 "use server";
 
 import { z } from "zod";
+import { getSportsAndTeams } from "@/lib/favorites";
 import { createClient } from "@/lib/supabase/server";
 import { registerSchema } from "@/lib/validation/register";
 
-type Field = "username" | "email" | "password" | "confirmPassword" | "avatar";
+type Field =
+  | "username"
+  | "email"
+  | "password"
+  | "confirmPassword"
+  | "avatar"
+  | "favoriteSports"
+  | "favoriteTeams";
 
 export type RegisterState = {
   errors?: Partial<Record<Field, string[]>>;
   formError?: string;
   // Sent back so the form keeps what was typed. Passwords are never sent back.
-  values?: { username: string; email: string; avatar: string };
+  values?: {
+    username: string;
+    email: string;
+    avatar: string;
+    favoriteSports: string[];
+    favoriteTeams: string[];
+  };
   sentTo?: string;
 };
 
@@ -26,18 +40,37 @@ export async function register(
     password: String(formData.get("password") ?? ""),
     confirmPassword: String(formData.get("confirmPassword") ?? ""),
     avatar: String(formData.get("avatar") ?? ""),
+    favoriteSports: formData.getAll("favoriteSports").map(String),
+    favoriteTeams: formData.getAll("favoriteTeams").map(String),
   };
   const values = {
     username: input.username,
     email: input.email,
     avatar: input.avatar,
+    favoriteSports: input.favoriteSports,
+    favoriteTeams: input.favoriteTeams,
   };
 
   const parsed = registerSchema.safeParse(input);
   if (!parsed.success) {
     return { errors: z.flattenError(parsed.error).fieldErrors, values };
   }
-  const { username, email, password, avatar } = parsed.data;
+  const { username, email, password, avatar, favoriteSports, favoriteTeams } =
+    parsed.data;
+
+  try {
+    const { sports, teams } = await getSportsAndTeams();
+    const known = new Set([...sports, ...teams].map((item) => item.id));
+    if (![...favoriteSports, ...favoriteTeams].every((id) => known.has(id))) {
+      return {
+        formError: "Some of your favorites aren't available. Please choose again.",
+        values,
+      };
+    }
+  } catch (error) {
+    console.error(error);
+    return { formError: GENERIC_ERROR, values };
+  }
 
   const supabase = await createClient();
 
@@ -57,7 +90,14 @@ export async function register(
     email,
     password,
     // The sign-up trigger copies these into the new profile.
-    options: { data: { username, avatar } },
+    options: {
+      data: {
+        username,
+        avatar,
+        favorite_sports: favoriteSports,
+        favorite_teams: favoriteTeams,
+      },
+    },
   });
 
   if (error) {

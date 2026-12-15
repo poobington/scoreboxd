@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { getSportsAndTeams } from "@/lib/favorites";
 import { RegisterForm } from "./register-form";
 
-export default function RegisterPage() {
+export default async function RegisterPage() {
+  const { sports, teams } = await getSportsAndTeams();
+
   return (
     <main className="register-page">
       <div className="register-container">
@@ -27,7 +30,7 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          <RegisterForm />
+          <RegisterForm sports={sports} teams={teams} />
         </section>
       </div>
     </main>
