@@ -1,6 +1,8 @@
 import { io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Avatar } from "@/components/avatar";
+import type { AvatarId } from "@/lib/avatars";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "./actions";
 import { LoginForm } from "./login-form";
@@ -76,19 +78,24 @@ async function Access() {
   const userId = data?.claims.sub;
 
   if (userId) {
-    const { data: profile } = await supabase
+    const { data: profile, error } = await supabase
       .from("profiles")
-      .select("username")
+      .select("username, avatar")
       .eq("id", userId)
       .single();
+    if (error) console.error("Profile lookup failed:", error.message);
 
     return (
       <section className="bs-access">
-        <div className="access-intro">
-          <h2>You&apos;re signed in.</h2>
-          <p>
-            Welcome back, <strong>{profile?.username}</strong>.
-          </p>
+        <div className="access-intro bs-welcome">
+          {/* The avatar_choice constraint only allows ids from lib/avatars.ts. */}
+          {profile && <Avatar id={profile.avatar as AvatarId} size={64} />}
+          <div>
+            <h2>You&apos;re signed in.</h2>
+            <p>
+              Welcome back, <strong>{profile?.username}</strong>.
+            </p>
+          </div>
         </div>
 
         <div className="access-content">

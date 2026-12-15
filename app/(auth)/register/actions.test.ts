@@ -21,6 +21,7 @@ const valid = {
   email: "nick@example.com",
   password: "password123",
   confirmPassword: "password123",
+  avatar: "trophy",
 };
 
 beforeEach(() => {
@@ -40,7 +41,7 @@ describe("register", () => {
     expect(supabase.auth.signUp).toHaveBeenCalledWith({
       email: "nick@example.com",
       password: "password123",
-      options: { data: { username: "Nick W" } },
+      options: { data: { username: "Nick W", avatar: "trophy" } },
     });
     expect(state).toEqual({ sentTo: "nick@example.com" });
   });
@@ -55,12 +56,21 @@ describe("register", () => {
     expect(supabase.auth.signUp).not.toHaveBeenCalled();
   });
 
+  it("rejects a missing or unknown avatar", async () => {
+    for (const avatar of ["", "unicorn"]) {
+      const state = await register({}, form({ ...valid, avatar }));
+      expect(state.errors?.avatar).toEqual(["Choose an avatar."]);
+    }
+    expect(supabase.auth.signUp).not.toHaveBeenCalled();
+  });
+
   it("keeps the username and email but never sends passwords back", async () => {
     const state = await register({}, form({ ...valid, password: "short" }));
 
     expect(state.values).toEqual({
       username: " Nick W ",
       email: "nick@example.com",
+      avatar: "trophy",
     });
     expect(JSON.stringify(state)).not.toContain("short");
   });

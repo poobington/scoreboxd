@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AVATAR_IDS } from "@/lib/avatars";
 
 // Same rules as the profiles table in supabase/migrations; keep them in sync.
 const USERNAME_FORMAT = /^[A-Za-z0-9._]+( [A-Za-z0-9._]+)*$/;
@@ -23,6 +24,7 @@ export const registerSchema = z
     email: z.string().trim().pipe(z.email("Enter a valid email address.")),
     password: passwordSchema,
     confirmPassword: z.string(),
+    avatar: z.enum(AVATAR_IDS, "Choose an avatar."),
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],

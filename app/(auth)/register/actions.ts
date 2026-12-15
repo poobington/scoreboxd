@@ -4,13 +4,13 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { registerSchema } from "@/lib/validation/register";
 
-type Field = "username" | "email" | "password" | "confirmPassword";
+type Field = "username" | "email" | "password" | "confirmPassword" | "avatar";
 
 export type RegisterState = {
   errors?: Partial<Record<Field, string[]>>;
   formError?: string;
   // Sent back so the form keeps what was typed. Passwords are never sent back.
-  values?: { username: string; email: string };
+  values?: { username: string; email: string; avatar: string };
   sentTo?: string;
 };
 
@@ -25,14 +25,19 @@ export async function register(
     email: String(formData.get("email") ?? ""),
     password: String(formData.get("password") ?? ""),
     confirmPassword: String(formData.get("confirmPassword") ?? ""),
+    avatar: String(formData.get("avatar") ?? ""),
   };
-  const values = { username: input.username, email: input.email };
+  const values = {
+    username: input.username,
+    email: input.email,
+    avatar: input.avatar,
+  };
 
   const parsed = registerSchema.safeParse(input);
   if (!parsed.success) {
     return { errors: z.flattenError(parsed.error).fieldErrors, values };
   }
-  const { username, email, password } = parsed.data;
+  const { username, email, password, avatar } = parsed.data;
 
   const supabase = await createClient();
 
@@ -51,7 +56,8 @@ export async function register(
   const { error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { username } },
+    // The sign-up trigger copies these into the new profile.
+    options: { data: { username, avatar } },
   });
 
   if (error) {

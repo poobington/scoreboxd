@@ -6,6 +6,7 @@ const valid = {
   email: "nick@example.com",
   password: "password123",
   confirmPassword: "password123",
+  avatar: "trophy",
 };
 
 // Returns the first error message for a field, or undefined if it passed.
