@@ -1048,6 +1048,16 @@ button {
   color: var(--bs-white);
 }
 
+.register-sent a {
+  color: var(--bs-green);
+  font-weight: 700;
+}
+
+.auth-message {
+  max-width: 560px;
+  margin: 85px auto;
+}
+
 /* =========================================
    EXISTING ACCOUNT LINK
 ========================================= */
