@@ -424,7 +424,10 @@ button {
 }
 
 .bs-forgot {
+  display: inline-flex;
+  align-items: center;
   min-height: 30px;
+  text-decoration: none;
   padding: 0;
 
   border: none;

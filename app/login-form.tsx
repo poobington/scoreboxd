@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { login, type LoginState } from "./actions";
 
@@ -29,9 +30,9 @@ export function LoginForm() {
         <div className="bs-password-heading">
           <label htmlFor="password">Password</label>
 
-          <button type="button" className="bs-forgot">
+          <Link href="/forgot-password" className="bs-forgot">
             Forgot password?
-          </button>
+          </Link>
         </div>
 
         <input

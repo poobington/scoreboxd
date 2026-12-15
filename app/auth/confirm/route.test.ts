@@ -35,6 +35,16 @@ describe("GET /auth/confirm", () => {
     });
   });
 
+  it("sends a password-reset link to the reset page", async () => {
+    await expect(visit("token_hash=abc&type=recovery")).rejects.toThrow(
+      "redirect:/reset-password",
+    );
+    expect(supabase.auth.verifyOtp).toHaveBeenCalledWith({
+      type: "recovery",
+      token_hash: "abc",
+    });
+  });
+
   it("shows the error page when the token is rejected", async () => {
     supabase.auth.verifyOtp.mockResolvedValue({
       error: { code: "otp_expired", message: "Token has expired" },
@@ -45,7 +55,7 @@ describe("GET /auth/confirm", () => {
     );
   });
 
-  it.each(["", "type=email", "token_hash=abc", "token_hash=abc&type=recovery"])(
+  it.each(["", "type=email", "token_hash=abc", "token_hash=abc&type=magiclink"])(
     "shows the error page without calling Supabase for %j",
     async (query) => {
       await expect(visit(query)).rejects.toThrow("redirect:/auth/error");
