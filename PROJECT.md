@@ -146,6 +146,7 @@ Users should eventually be able to discover sporting events through filters such
 
 - Supabase Auth handles authentication.
 - Email and password are the only initial sign-in methods.
+- Users sign in with their password and either their email or their username.
 - Email verification is required.
 - Unauthenticated users cannot access the application.
 - Passwords must be at least 8 characters.

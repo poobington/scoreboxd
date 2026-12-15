@@ -1053,6 +1053,14 @@ button {
   font-weight: 700;
 }
 
+.bs-login-error {
+  grid-column: 1 / -1;
+}
+
+.bs-signout {
+  width: 150px;
+}
+
 .auth-message {
   max-width: 560px;
   margin: 85px auto;

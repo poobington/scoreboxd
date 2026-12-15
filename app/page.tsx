@@ -1,4 +1,9 @@
+import { io } from "next/cache";
 import Link from "next/link";
+import { Suspense } from "react";
+import { createClient } from "@/lib/supabase/server";
+import { logout } from "./actions";
+import { LoginForm } from "./login-form";
 
 export default function Home() {
   return (
@@ -43,65 +48,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SIGN IN */}
-      <section className="bs-access">
-        <div className="access-intro">
-          <h2>Sign in to Boxscore.</h2>
-          <p>Access your account or create one to get started.</p>
-        </div>
-
-        <div className="access-content">
-          <form className="bs-login-form">
-            <div className="bs-field">
-              <label htmlFor="email">Email address</label>
-
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="name@example.com"
-                autoComplete="email"
-                required
-              />
-            </div>
-
-            <div className="bs-field">
-              <div className="bs-password-heading">
-                <label htmlFor="password">Password</label>
-
-                <button type="button" className="bs-forgot">
-                  Forgot password?
-                </button>
-              </div>
-
-              <input
-                id="password"
-                name="password"
-                type="password"
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                required
-              />
-            </div>
-
-            <button type="submit" className="bs-submit">
-              <span>Sign in</span>
-              <span className="bs-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </button>
-          </form>
-
-          {/* REGISTRATION */}
-          <div className="bs-register">
-            <span>New to Boxscore?</span>
-
-            <Link href="/register">
-              Create an account <span>→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* SIGN IN, or who's signed in. Reads cookies, so it streams in. */}
+      <Suspense>
+        <Access />
+      </Suspense>
 
       {/* FOOTER */}
       <footer className="bs-footer">
@@ -114,5 +64,63 @@ export default function Home() {
         </div>
       </footer>
     </main>
+  );
+}
+
+async function Access() {
+  // Supabase reads the clock to check the login hasn't expired, so this part
+  // must run on every request, never be prebuilt.
+  await io();
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims.sub;
+
+  if (userId) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("username")
+      .eq("id", userId)
+      .single();
+
+    return (
+      <section className="bs-access">
+        <div className="access-intro">
+          <h2>You&apos;re signed in.</h2>
+          <p>
+            Welcome back, <strong>{profile?.username}</strong>.
+          </p>
+        </div>
+
+        <div className="access-content">
+          <form action={logout} className="bs-signout">
+            <button type="submit" className="bs-submit">
+              <span>Sign out</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="bs-access">
+      <div className="access-intro">
+        <h2>Sign in to Boxscore.</h2>
+        <p>Access your account or create one to get started.</p>
+      </div>
+
+      <div className="access-content">
+        <LoginForm />
+
+        {/* REGISTRATION */}
+        <div className="bs-register">
+          <span>New to Boxscore?</span>
+
+          <Link href="/register">
+            Create an account <span>→</span>
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
