@@ -5,7 +5,9 @@ import { Suspense } from "react";
 import { Avatar } from "@/components/avatar";
 import type { AvatarId } from "@/lib/avatars";
 import { escapeLike } from "@/lib/escape-like";
+import { usernameFromUrl } from "@/lib/profile-url";
 import { createClient } from "@/lib/supabase/server";
+import { BioForm } from "./bio-form";
 
 export default function ProfilePage({ params }: PageProps<"/u/[username]">) {
   return (
@@ -35,17 +37,23 @@ async function Profile({ username }: { username: string }) {
 
   // PROJECT.md 3.1: signed-out visitors can't see the app.
   const { data: auth } = await supabase.auth.getClaims();
-  if (!auth?.claims.sub) redirect("/");
+  const viewerId = auth?.claims.sub;
+  if (!viewerId) redirect("/");
+
+  const name = usernameFromUrl(username);
+  if (!name) notFound();
 
   // Usernames are unique ignoring case, so /u/nick and /u/Nick are the same page.
   const { data: profile, error } = await supabase
     .from("profiles")
     .select(
-      "username, avatar, created_at, profile_favorite_sports(sports(name)), profile_favorite_teams(teams(league, name))",
+      "id, username, avatar, bio, created_at, profile_favorite_sports(sports(name)), profile_favorite_teams(teams(league, name))",
     )
-    .ilike("username", escapeLike(username))
+    .ilike("username", escapeLike(name))
     .maybeSingle<{
+      id: string;
       username: string;
+      bio: string;
       avatar: AvatarId;
       created_at: string;
       // Each favorite points at one sport or team, so the join is an object, not a list.
@@ -75,6 +83,14 @@ async function Profile({ username }: { username: string }) {
           <p className="register-description">Joined {joined}</p>
         </div>
       </div>
+
+      <h2>Bio</h2>
+      {profile.bio ? (
+        <p className="profile-bio">{profile.bio}</p>
+      ) : (
+        <p className="register-description">No bio yet.</p>
+      )}
+      {profile.id === viewerId && <BioForm bio={profile.bio} />}
 
       <h2>Favorite sports</h2>
       <Favorites items={sports} />

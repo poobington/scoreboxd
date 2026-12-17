@@ -2,7 +2,7 @@ import { z } from "zod";
 import { AVATAR_IDS } from "@/lib/avatars";
 
 // Same rules as the profiles table in supabase/migrations; keep them in sync.
-const USERNAME_FORMAT = /^[A-Za-z0-9._]+( [A-Za-z0-9._]+)*$/;
+export const USERNAME_FORMAT = /^[A-Za-z0-9._]+( [A-Za-z0-9._]+)*$/;
 
 // Shared by sign-up and password reset. Supabase rejects passwords over 72 characters.
 export const passwordSchema = z

@@ -1294,6 +1294,112 @@ button {
   list-style: none;
 }
 
+/* Keeps the line breaks the user typed. */
+.profile-bio {
+  margin: 0;
+  color: #E0E5E1;
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.bio-form {
+  margin-top: 24px;
+}
+
+.bio-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--bs-glass-border);
+  border-radius: 6px;
+  background: var(--bs-glass);
+  color: var(--bs-white);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.bio-form textarea:focus-visible {
+  outline: 2px solid var(--bs-green);
+  outline-offset: 2px;
+}
+
+.bio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  color: var(--bs-muted);
+  font-size: 13px;
+}
+
+/* A compact button: the big .bs-submit is for full-width sign-in forms. */
+.bio-save {
+  min-width: 104px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--bs-green);
+  border-radius: 6px;
+  background: var(--bs-green);
+  color: var(--bs-bg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease,
+    opacity 120ms ease;
+}
+
+.bio-save:hover:not(:disabled) {
+  background: var(--bs-green-hover);
+}
+
+.bio-save:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Saved: outlined instead of filled, and one green ring pulses out from it. */
+.bio-save.bio-saved {
+  opacity: 1;
+  background: transparent;
+  color: var(--bs-green);
+  animation: bio-pulse 600ms ease-out;
+}
+
+@keyframes bio-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(66, 184, 131, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgba(66, 184, 131, 0);
+  }
+}
+
+/* While typing a bio, dim the rest of the profile to keep attention on it. */
+.profile > * {
+  transition: opacity 200ms ease;
+}
+
+.profile:has(.bio-form textarea:focus) > :not(.bio-form) {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-save.bio-saved {
+    animation: none;
+  }
+}
+
+.bio-over {
+  color: var(--bs-error);
+}
+
 /* Read-only here, unlike the clickable chips at sign-up. */
 .profile .chip {
   cursor: default;

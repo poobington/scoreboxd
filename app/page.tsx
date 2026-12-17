@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Avatar } from "@/components/avatar";
 import type { AvatarId } from "@/lib/avatars";
+import { profileUrl } from "@/lib/profile-url";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "./actions";
 import { LoginForm } from "./login-form";
@@ -96,7 +97,7 @@ async function Access() {
               Welcome back, <strong>{profile?.username}</strong>.
             </p>
             {profile && (
-              <Link href={`/u/${encodeURIComponent(profile.username)}`}>
+              <Link href={profileUrl(profile.username)}>
                 View your profile <span>→</span>
               </Link>
             )}
