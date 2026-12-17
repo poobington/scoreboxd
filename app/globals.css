@@ -29,6 +29,10 @@
   --bs-hover-border-strong: rgba(255, 255, 255, 0.3);
   --bs-on-green: #151817; /* text on green buttons */
 
+  /* The soft green light behind each page. */
+  --bs-glow: rgba(66, 184, 131, 0.09);
+  --bs-glow-soft: rgba(66, 184, 131, 0.035);
+
   color-scheme: dark; /* native scrollbars and form controls */
 }
 
@@ -58,6 +62,10 @@
   --bs-hover-border: rgba(0, 0, 0, 0.28);
   --bs-hover-border-strong: rgba(0, 0, 0, 0.35);
   --bs-on-green: #FFFFFF;
+
+  /* Stronger than dark mode's: a faint tint vanishes on near-white. */
+  --bs-glow: rgba(66, 184, 131, 0.2);
+  --bs-glow-soft: rgba(66, 184, 131, 0.1);
 
   color-scheme: light;
 }
@@ -209,12 +217,12 @@ button {
   background:
     radial-gradient(
       ellipse 65% 65% at 76% 38%,
-      rgba(66, 184, 131, 0.085),
+      var(--bs-glow),
       transparent 72%
     ),
     radial-gradient(
       ellipse 50% 50% at 8% 100%,
-      rgba(66, 184, 131, 0.035),
+      var(--bs-glow-soft),
       transparent 70%
     ),
     var(--bs-bg);
@@ -929,12 +937,12 @@ button {
   background:
     radial-gradient(
       ellipse 65% 75% at 80% 45%,
-      rgba(66, 184, 131, 0.09),
+      var(--bs-glow),
       transparent 72%
     ),
     radial-gradient(
       ellipse 45% 50% at 5% 100%,
-      rgba(66, 184, 131, 0.035),
+      var(--bs-glow-soft),
       transparent 70%
     ),
     var(--bs-bg);
