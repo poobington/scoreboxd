@@ -5,9 +5,12 @@ import { Suspense } from "react";
 import { Avatar } from "@/components/avatar";
 import type { AvatarId } from "@/lib/avatars";
 import { escapeLike } from "@/lib/escape-like";
+import { getSportsAndTeams } from "@/lib/favorites";
 import { usernameFromUrl } from "@/lib/profile-url";
 import { createClient } from "@/lib/supabase/server";
 import { BioForm } from "./bio-form";
+import { FavoriteChips, teamLabel } from "./favorite-chips";
+import { FavoritesEditor } from "./favorites-editor";
 
 export default function ProfilePage({ params }: PageProps<"/u/[username]">) {
   return (
@@ -47,9 +50,12 @@ async function Profile({ username }: { username: string }) {
   const { data: profile, error } = await supabase
     .from("profiles")
     .select(
-      "id, username, avatar, bio, created_at, profile_favorite_sports(sports(name)), profile_favorite_teams(teams(league, name))",
+      "id, username, avatar, bio, created_at, profile_favorite_sports(sport_id, sports(name)), profile_favorite_teams(team_id, teams(league, name))",
     )
     .ilike("username", escapeLike(name))
+    // Favorites in the order the user chose.
+    .order("position", { referencedTable: "profile_favorite_sports" })
+    .order("position", { referencedTable: "profile_favorite_teams" })
     .maybeSingle<{
       id: string;
       username: string;
@@ -57,16 +63,18 @@ async function Profile({ username }: { username: string }) {
       avatar: AvatarId;
       created_at: string;
       // Each favorite points at one sport or team, so the join is an object, not a list.
-      profile_favorite_sports: { sports: { name: string } }[];
-      profile_favorite_teams: { teams: { league: string; name: string } }[];
+      profile_favorite_sports: { sport_id: string; sports: { name: string } }[];
+      profile_favorite_teams: {
+        team_id: string;
+        teams: { league: string; name: string };
+      }[];
     }>();
   if (error) throw new Error(`Profile lookup failed: ${error.message}`);
   if (!profile) notFound();
 
-  const sports = profile.profile_favorite_sports.map((f) => f.sports.name).sort();
-  const teams = profile.profile_favorite_teams
-    .map((f) => `${f.teams.name} (${f.teams.league})`)
-    .sort();
+  const isOwner = profile.id === viewerId;
+  // Everything that can be picked; only the owner's editor needs it. Cached for a day.
+  const options = isOwner ? await getSportsAndTeams() : null;
   const joined = new Date(profile.created_at).toLocaleDateString("en-US", {
     month: "long",
     year: "numeric",
@@ -90,26 +98,23 @@ async function Profile({ username }: { username: string }) {
       ) : (
         <p className="register-description">No bio yet.</p>
       )}
-      {profile.id === viewerId && <BioForm bio={profile.bio} />}
+      {isOwner && <BioForm bio={profile.bio} />}
 
-      <h2>Favorite sports</h2>
-      <Favorites items={sports} />
-
-      <h2>Favorite teams</h2>
-      <Favorites items={teams} />
+      {options ? (
+        <FavoritesEditor
+          sports={options.sports}
+          teams={options.teams}
+          mySports={profile.profile_favorite_sports.map((f) => f.sport_id)}
+          myTeams={profile.profile_favorite_teams.map((f) => f.team_id)}
+        />
+      ) : (
+        <div className="favorites">
+          <h2>Favorite sports</h2>
+          <FavoriteChips items={profile.profile_favorite_sports.map((f) => f.sports.name)} />
+          <h2>Favorite teams</h2>
+          <FavoriteChips items={profile.profile_favorite_teams.map((f) => teamLabel(f.teams))} />
+        </div>
+      )}
     </section>
-  );
-}
-
-function Favorites({ items }: { items: string[] }) {
-  if (items.length === 0) return <p className="register-description">None yet.</p>;
-  return (
-    <ul className="chip-grid">
-      {items.map((item) => (
-        <li key={item} className="chip">
-          {item}
-        </li>
-      ))}
-    </ul>
   );
 }

@@ -1552,9 +1552,156 @@ button {
   color: var(--bs-error);
 }
 
-/* Read-only here, unlike the clickable chips at sign-up. */
-.profile .chip {
+/* Read-only favorites are list items; the editor's pickers are labels. */
+.profile li.chip {
   cursor: default;
+}
+
+/* =========================================
+   FAVORITES EDITOR
+========================================= */
+
+.favorites-edit,
+.favorites-cancel {
+  height: 38px;
+  margin-top: 24px;
+  padding: 0 16px;
+
+  border: 1px solid var(--bs-glass-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--bs-white);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.favorites-edit:hover,
+.favorites-cancel:hover {
+  border-color: var(--bs-hover-border);
+}
+
+.favorites-edit:focus-visible,
+.favorites-cancel:focus-visible,
+.bio-save:focus-visible {
+  outline: 2px solid var(--bs-green);
+  outline-offset: 2px;
+}
+
+.favorites-picker {
+  margin-top: 16px;
+}
+
+.favorites-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.favorites-actions .favorites-cancel {
+  margin-top: 0;
+}
+
+.favorites .register-error {
+  margin-top: 16px;
+}
+
+/* Drag-to-reorder list (components/sortable-list.tsx). */
+.sortable {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sortable-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 6px 0 12px;
+
+  border: 1px solid var(--bs-glass-border);
+  border-radius: 6px;
+  background: var(--bs-panel);
+  color: var(--bs-text-soft);
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+}
+
+.sortable-row:focus-visible {
+  outline: 2px solid var(--bs-green);
+  outline-offset: 2px;
+}
+
+/* Rows only glide while a drag is on: on drop they snap into their new
+   places together, so nothing animates from a stale position. */
+.sortable.dragging .sortable-row {
+  transition: transform 150ms ease;
+}
+
+/* The lifted row follows the pointer exactly, raised above the rest. */
+.sortable.dragging .sortable-row.lifted {
+  z-index: 1;
+  scale: 1.03;
+  border-color: var(--bs-green);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  cursor: grabbing;
+  transition: scale 120ms ease, box-shadow 120ms ease;
+}
+
+.sortable-grip {
+  color: var(--bs-dim);
+  font-size: 16px;
+  line-height: 1;
+  touch-action: none; /* on touch screens, dragging starts here */
+}
+
+.sortable-number {
+  min-width: 18px;
+  color: var(--bs-green);
+  font-weight: 800;
+}
+
+.sortable-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sortable-remove {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--bs-dim);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sortable-remove:hover {
+  background: var(--bs-glass-hover);
+  color: var(--bs-white);
+}
+
+.sortable-remove:focus-visible {
+  outline: 2px solid var(--bs-green);
+  outline-offset: -2px;
 }
 
 /* =========================================
