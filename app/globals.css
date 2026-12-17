@@ -1259,6 +1259,47 @@ button {
 }
 
 /* =========================================
+   PROFILE
+========================================= */
+
+.profile {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 85px 0;
+}
+
+.profile h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.profile .register-description {
+  margin-top: 8px;
+}
+
+.profile h2 {
+  margin: 48px 0 16px;
+  color: var(--bs-green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.profile .chip-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Read-only here, unlike the clickable chips at sign-up. */
+.profile .chip {
+  cursor: default;
+}
+
+/* =========================================
    REGISTRATION RESPONSIVE
 ========================================= */
 

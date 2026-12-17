@@ -95,6 +95,11 @@ async function Access() {
             <p>
               Welcome back, <strong>{profile?.username}</strong>.
             </p>
+            {profile && (
+              <Link href={`/u/${encodeURIComponent(profile.username)}`}>
+                View your profile <span>→</span>
+              </Link>
+            )}
           </div>
         </div>
 
